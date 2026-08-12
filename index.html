@@ -1,0 +1,608 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sports Day 2026 Registration</title>
+    <style>
+        :root {
+            --primary: #c91128;
+            --primary-dark: #9e091b;
+            --bg: #eef2f5;
+            --text: #222222;
+            --muted: #64748b;
+            --border: #e2e8f0;
+            --radius: 12px;
+            --gold: #fbc02d;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+        body { background-color: var(--bg); color: var(--text); padding: 0; display: flex; flex-direction: column; align-items: center; min-height: 100vh; }
+
+        /* Container Page Layout */
+        .page-wrapper { width: 100%; max-width: 1100px; margin: 0 auto; padding-bottom: 50px; }
+
+        /* Banner Styling */
+        .hero-banner { 
+            width: 100%; 
+            border-radius: 0 0 16px 16px; 
+            overflow: hidden; 
+            box-shadow: 0 10px 25px rgba(0,0,0,0.15); 
+            margin-bottom: 20px; 
+            position: relative;
+            z-index: 1;
+        }
+        .hero-banner img { width: 100%; height: auto; display: block; object-fit: cover; }
+
+        /* Countdown Timer Styling */
+        .countdown-container {
+            background: white;
+            border-radius: 16px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.06);
+            padding: 20px;
+            margin-bottom: 20px;
+            text-align: center;
+            border: 1px solid var(--border);
+        }
+        .countdown-title {
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-weight: 800;
+            color: var(--primary);
+            margin-bottom: 12px;
+        }
+        .countdown-timer-grid {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+        }
+        .countdown-box {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            background: #f8fafc;
+            padding: 10px 15px;
+            border-radius: 10px;
+            min-width: 70px;
+            border: 1px solid var(--border);
+        }
+        .countdown-number {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: var(--text);
+        }
+        .countdown-label {
+            font-size: 0.65rem;
+            text-transform: uppercase;
+            color: var(--muted);
+            font-weight: 700;
+            margin-top: 2px;
+        }
+
+        /* Notice Box Styling */
+        .notice-box {
+            margin-top: 15px;
+            padding: 12px 16px;
+            background: #fffdf4;
+            border: 1px solid #fef08a;
+            border-radius: 10px;
+            font-size: 0.82rem;
+            color: #713f12;
+            line-height: 1.4;
+            text-align: center;
+        }
+
+        /* Games Info Graphic Banner */
+        .games-info-banner {
+            margin-top: 15px;
+            width: 100%;
+            border-radius: 12px;
+            overflow: hidden;
+            border: 1px solid var(--border);
+        }
+        .games-info-banner img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        @media (max-width: 480px) {
+            .countdown-timer-grid { gap: 10px; }
+            .countdown-box { min-width: 55px; padding: 8px 10px; }
+            .countdown-number { font-size: 1.2rem; }
+        }
+
+        /* Main Form Container */
+        .main-card { 
+            background: white; 
+            border-radius: 16px; 
+            box-shadow: 0 10px 30px rgba(0,0,0,0.08); 
+            padding: 35px 30px; 
+            position: relative;
+            z-index: 2;
+        }
+
+        /* Stepper Navigation */
+        .stepper { display: flex; justify-content: center; align-items: flex-start; margin-bottom: 35px; gap: 40px; position: relative; }
+        .stepper::before { content: ''; position: absolute; top: 18px; width: 60%; height: 2px; background: #e2e8f0; z-index: 0; }
+        .step { display: flex; flex-direction: column; align-items: center; gap: 8px; position: relative; z-index: 1; background: white; padding: 0 10px; width: 140px; }
+        .step-num { width: 36px; height: 36px; flex-shrink: 0; border-radius: 50%; background: #ffffff; border: 2px solid #cbd5e1; color: var(--muted); font-weight: bold; display: flex; justify-content: center; align-items: center; font-size: 0.9rem; }
+        .step.active .step-num { background: var(--primary); border-color: var(--primary); color: white; }
+        .step-text { font-size: 0.75rem; font-weight: 700; color: #94a3b8; text-transform: uppercase; letter-spacing: 0.5px; text-align: center; line-height: 1.3; }
+
+        /* Form Titles */
+        .section-title { margin: 30px 0 15px; font-size: 0.95rem; text-transform: uppercase; letter-spacing: 0.5px; font-weight: 800; display: flex; align-items: center; gap: 8px; color: #1e293b; }
+
+        /* Form Grid Layouts */
+        .form-grid-family { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 15px; margin-bottom: 20px; }
+        .form-grid-3 { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 15px; }
+        @media (max-width: 768px) {
+            .form-grid-3 { grid-template-columns: 1fr; }
+            .stepper { gap: 15px; }
+            .stepper::before { width: 80%; }
+        }
+
+        .input-box { display: flex; flex-direction: column; gap: 6px; }
+        label { font-size: 0.8rem; font-weight: 700; color: #334155; }
+        label span { color: var(--primary); }
+        input, select { padding: 12px; border: 1px solid var(--border); border-radius: 8px; font-size: 0.9rem; outline: none; transition: 0.2s; background: #f8fafc; }
+        input:focus, select:focus { border-color: var(--primary); background: #ffffff; box-shadow: 0 0 0 3px rgba(201, 17, 40, 0.1); }
+
+        /* Participant Card */
+        .participant-card { border: 1px solid var(--border); border-radius: var(--radius); padding: 20px; margin-bottom: 15px; background: #fafafa; position: relative; }
+        .participant-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px; }
+        .participant-label { background: #ffe4e9; color: var(--primary); padding: 4px 12px; border-radius: 20px; font-size: 0.75rem; font-weight: 800; }
+        .remove-btn { color: var(--primary); font-size: 0.8rem; cursor: pointer; text-decoration: underline; font-weight: 600; }
+
+        .game-selection { background: #ffffff; padding: 15px; border-radius: 8px; border: 1px dashed var(--border); margin-top: 15px; display: none; }
+        .game-group { display: none; }
+        .game-group.active { display: block; }
+        .game-group h4 { font-size: 0.8rem; margin-bottom: 10px; color: var(--muted); text-transform: uppercase; }
+        .checkbox-item { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; font-size: 0.9rem; cursor: pointer; }
+        .checkbox-item input { width: 18px; height: 18px; accent-color: var(--primary); }
+
+        /* Buttons */
+        .btn-add { width: 100%; padding: 14px; background: white; border: 2px dashed var(--primary); color: var(--primary); border-radius: 10px; font-weight: 700; cursor: pointer; margin: 15px 0 30px; transition: 0.2s; font-size: 0.9rem; }
+        .btn-add:hover { background: #fff1f3; }
+        .btn-submit { width: 100%; padding: 16px; background: var(--primary); color: white; border: none; border-radius: 10px; font-size: 1.05rem; font-weight: 800; cursor: pointer; box-shadow: 0 4px 12px rgba(201, 17, 40, 0.3); transition: 0.2s; }
+        .btn-submit:hover { background: var(--primary-dark); }
+
+        /* Payment Section Grid */
+        .payment-card { border: 1px solid var(--border); border-radius: var(--radius); padding: 20px; background: #fafafa; }
+        .payment-card p { font-size: 0.8rem; color: var(--muted); margin-top: 4px; }
+
+        /* Review Section Styling */
+        .review-box { background: #f8fafc; border: 1px solid var(--border); border-radius: 12px; padding: 20px; font-size: 0.9rem; margin-bottom: 20px; }
+        .review-row { display: flex; justify-content: space-between; padding: 10px 0; border-bottom: 1px dashed #cbd5e1; }
+        .review-row:last-child { border-bottom: none; }
+        .review-label { font-weight: 700; color: #64748b; }
+        .review-value { font-weight: 600; color: #1e293b; text-align: right; }
+        .review-header { background: #ffe4e9; color: var(--primary); padding: 6px 12px; border-radius: 6px; font-weight: 800; margin-top: 20px; margin-bottom: 5px; font-size: 0.85rem; text-transform: uppercase; }
+        .review-header:first-child { margin-top: 0; }
+
+        /* Success Screen */
+        #success-screen { display: none; text-align: center; padding: 60px 20px; }
+        #success-screen .icon { font-size: 4rem; color: #22c55e; margin-bottom: 20px; }
+
+        /* Footer Section */
+        .site-footer {
+            width: 100%;
+            max-width: 1100px;
+            margin: 30px auto 0;
+            padding: 20px;
+            text-align: center;
+            color: #64748b;
+            font-size: 0.85rem;
+            border-top: 1px solid #cbd5e1;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+        .site-footer span { font-weight: 700; color: #334155; }
+    </style>
+</head>
+<body>
+
+<div class="page-wrapper">
+    <!-- Top Visual Graphic Banner -->
+    <div class="hero-banner">
+        <img src="\assets\images\Invitation For PKS 15th.png" alt="Sports Day 2026 Poster Banner">
+    </div>
+
+    <!-- Countdown Timer Section with Notice & Games Info Banner -->
+    <div class="countdown-container" id="countdown-box-wrapper">
+        <div class="countdown-title">⏳ Registration Closes In</div>
+        <div class="countdown-timer-grid">
+            <div class="countdown-box">
+                <span class="countdown-number" id="days">00</span>
+                <span class="countdown-label">Days</span>
+            </div>
+            <div class="countdown-box">
+                <span class="countdown-number" id="hours">00</span>
+                <span class="countdown-label">Hours</span>
+            </div>
+            <div class="countdown-box">
+                <span class="countdown-number" id="minutes">00</span>
+                <span class="countdown-label">Mins</span>
+            </div>
+            <div class="countdown-box">
+                <span class="countdown-number" id="seconds">00</span>
+                <span class="countdown-label">Secs</span>
+            </div>
+        </div>
+        
+        <!-- Information Notice -->
+        <div class="notice-box">
+            📢 <strong>Important Note:</strong> Children who participate in games and win will receive medals and certificates. However, it is not guaranteed that a single child can play all three games due to the risk of injuries, and final participation is decided by the selection committee.
+        </div>
+
+        <!-- Games & Activities Graphic Banner Added Here -->
+        <div class="games-info-banner">
+            <img src="\assets\images\Games & Activities.png" alt="Games and Activities Highlights">
+        </div>
+    </div>
+
+    <!-- Main Registration App Wrapper -->
+    <div class="main-card" id="main-app">
+        <div id="registration-form-container">
+            <!-- Stepper Bar -->
+            <div class="stepper">
+                <div class="step active">
+                    <div class="step-num">1</div>
+                    <div class="step-text">Participant Details</div>
+                </div>
+                <div class="step">
+                    <div class="step-num">2</div>
+                    <div class="step-text">Review & Submit</div>
+                </div>
+                <div class="step">
+                    <div class="step-num">3</div>
+                    <div class="step-text">Confirmation</div>
+                </div>
+            </div>
+
+            <form id="sportsForm">
+                <!-- 1. Family Details Section -->
+                <h3 class="section-title">👨‍👩‍👧‍👦 Family Details</h3>
+                <div class="form-grid-family">
+                    <div class="input-box"><label>Family Head Name <span>*</span></label><input type="text" name="familyHeadName" placeholder="Enter full name" required></div>
+                    <div class="input-box"><label>Mobile Number <span>*</span></label><input type="tel" name="mobileNumber" placeholder="Enter 10 digit mobile number" required></div>
+                    <div class="input-box"><label>Flat / House No. <span>*</span></label><input type="text" name="houseNo" placeholder="Enter flat or house number" required></div>
+                </div>
+
+                <!-- 2. Participant Section -->
+                <h3 class="section-title">👤 Participant Details</h3>
+                <div id="participants-container">
+                    <!-- Dynamic Cards -->
+                </div>
+
+                <!-- Locking System Message -->
+                <div id="max-limit-msg" style="display: none; color: var(--primary); font-size: 0.85rem; font-weight: 700; text-align: center; margin-bottom: 20px; padding: 12px; background: #fff1f3; border-radius: 8px; border: 1px dashed var(--primary);">
+                    🔒 Maximum limit of 4 participants per family reached.
+                </div>
+
+                <button type="button" id="add-participant-btn" class="btn-add">+ ADD ANOTHER PARTICIPANT</button>
+
+                <!-- 3. Payment Details -->
+                <h3 class="section-title">💳 Payment Details</h3>
+                <div class="payment-card" style="margin: 0 auto;">
+                    
+                    <div style="text-align: center; margin-bottom: 25px;">
+                        <p style="font-size: 0.9rem; font-weight: 700; color: #334155; margin-bottom: 12px;">Scan & pay the registration fee</p>
+                        <div style="width: 160px; height: 160px; background: #f8fafc; border: 2px dashed #cbd5e1; border-radius: 12px; margin: 0 auto; display: flex; justify-content: center; align-items: center; color: var(--muted); font-weight: bold;">
+                            QR CODE
+                        </div>
+                    </div>
+
+                    <div class="input-box" style="margin-bottom: 20px;">
+                        <label>UPI Transaction ID <span>*</span></label>
+                        <input type="text" name="upiId" placeholder="Enter Transaction ID" required>
+                    </div>
+
+                    <div class="input-box">
+                        <label>Upload Payment Screenshot <span>*</span></label>
+                        <p style="font-size: 0.75rem; color: var(--muted); margin-top: -4px; margin-bottom: 4px;">Please upload the screenshot after payment</p>
+                        <input type="file" name="paymentScreenshot" accept="image/*" style="padding: 8px; background: white;" required>
+                    </div>
+
+                </div>
+
+                <div style="margin: 25px 0;">
+                    <label class="checkbox-item">
+                        <input type="checkbox" name="confirmation" required> I confirm that all the information provided is correct.
+                    </label>
+                </div>
+
+                <button type="submit" class="btn-submit">Proceed to Review ➔</button>
+            </form>
+
+            <!-- Phase 2 - Review Section -->
+            <div id="review-section" style="display: none;">
+                <h3 class="section-title">📝 Review Your Details</h3>
+                <div id="review-content" class="review-box">
+                    <!-- Data injected by JS -->
+                </div>
+                
+                <div style="display: flex; gap: 15px; margin-top: 30px;">
+                    <button type="button" id="btn-back" class="btn-add" style="margin: 0; width: 40%;">⬅ Edit Details</button>
+                    <button type="button" id="btn-final-submit" class="btn-submit" style="margin: 0; width: 60%;">Confirm & Submit ✅</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Phase 3 - Confirmation View -->
+        <div id="success-screen">
+            <div class="icon">✅</div>
+            <h2>Registration Submitted!</h2>
+            <p>Thank you for registering for Sports Day 2026.</p>
+            <p style="margin-top: 20px; font-weight: bold; color: var(--primary);">You will get a WhatsApp notification from the organizers shortly.</p>
+            <button onclick="location.reload()" class="btn-add" style="width: auto; padding: 10px 30px; margin-top: 40px;">Close</button>
+        </div>
+    </div>
+</div>
+
+<footer class="site-footer">
+    <p>Sports Day 2026 Committee. All rights reserved.</p>
+    <p>Designed & Managed for <span>PKS Community</span></p>
+</footer>
+
+<script>
+    // --- COUNTDOWN TIMER LOGIC ---
+    const eventDate = new Date("August 14, 2026 18:00:00").getTime();
+
+    function updateCountdown() {
+        const now = new Date().getTime();
+        const gap = eventDate - now;
+
+        if (gap <= 0) {
+            document.querySelector(".countdown-title").innerText = "🔒 Registration Closed";
+            document.getElementById("days").innerText = "00";
+            document.getElementById("hours").innerText = "00";
+            document.getElementById("minutes").innerText = "00";
+            document.getElementById("seconds").innerText = "00";
+            return;
+        }
+
+        const second = 1000;
+        const minute = second * 60;
+        const hour = minute * 60;
+        const day = hour * 24;
+
+        const textDays = Math.floor(gap / day);
+        const textHours = Math.floor((gap % day) / hour);
+        const textMinutes = Math.floor((gap % hour) / minute);
+        const textSeconds = Math.floor((gap % minute) / second);
+
+        document.getElementById("days").innerText = textDays < 10 ? '0' + textDays : textDays;
+        document.getElementById("hours").innerText = textHours < 10 ? '0' + textHours : textHours;
+        document.getElementById("minutes").innerText = textMinutes < 10 ? '0' + textMinutes : textMinutes;
+        document.getElementById("seconds").innerText = textSeconds < 10 ? '0' + textSeconds : textSeconds;
+    }
+
+    setInterval(updateCountdown, 1000);
+    updateCountdown();
+
+    // --- FORM MANAGEMENT CODE ---
+    const container = document.getElementById('participants-container');
+    const addBtn = document.getElementById('add-participant-btn');
+    const form = document.getElementById('sportsForm');
+    let pCount = 0;
+
+    function createParticipant() {
+        if (pCount >= 4) return;
+        pCount++;
+
+        const card = document.createElement('div');
+        card.className = 'participant-card';
+        card.id = `p-card-${pCount}`;
+        card.innerHTML = `
+            <div class="participant-header">
+                <span class="participant-label">PARTICIPANT ${pCount}</span>
+                ${pCount > 1 ? `<span class="remove-btn" onclick="removeParticipant(${pCount})">Remove</span>` : ''}
+            </div>
+            <div class="form-grid-3">
+                <div class="input-box">
+                    <label>Participant Name <span>*</span></label>
+                    <input type="text" name="participantName_${pCount}" placeholder="Enter full name" required>
+                </div>
+                <div class="input-box">
+                    <label>Age <span>*</span></label>
+                    <input type="number" name="participantAge_${pCount}" class="age-trigger" placeholder="Enter age" required>
+                </div>
+                <div class="input-box">
+                    <label>Gender <span>*</span></label>
+                    <select name="participantGender_${pCount}" class="gender-trigger" required>
+                        <option value="">Select gender</option>
+                        <option value="Male">Male</option>
+                        <option value="Female">Female</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="game-selection">
+                <label style="display: block; margin-bottom: 8px;">Select Games <span>*</span></label>
+                
+                <div class="game-group kids-games">
+                    <h4>🌱 KIDS (BELOW 17)</h4>
+                    <label class="checkbox-item"><input type="checkbox" name="games_${pCount}" value="Treasure Hunt"> Treasure Hunt</label>
+                    <label class="checkbox-item"><input type="checkbox" name="games_${pCount}" value="Mix Race"> Mix Race</label>
+                    <label class="checkbox-item"><input type="checkbox" name="games_${pCount}" value="Drawing"> Drawing</label>
+                </div>
+
+                <div class="game-group ladies-games">
+                    <h4>👩 LADIES (17+)</h4>
+                    <label class="checkbox-item"><input type="checkbox" name="games_${pCount}" value="Tambola"> Tambola</label>
+                    <label class="checkbox-item"><input type="checkbox" name="games_${pCount}" value="Ramp Walk"> Ramp Walk</label>
+                </div>
+
+                <div class="game-group gents-games">
+                    <h4>👨 GENTS (17+)</h4>
+                    <label class="checkbox-item"><input type="checkbox" name="games_${pCount}" value="Volleyball"> Volleyball</label>
+                </div>
+            </div>
+        `;
+
+        container.appendChild(card);
+        updateAddButton();
+
+        const ageInp = card.querySelector('.age-trigger');
+        const genInp = card.querySelector('.gender-trigger');
+        
+        [ageInp, genInp].forEach(el => {
+            el.addEventListener('input', () => runGameLogic(card));
+        });
+    }
+
+    function runGameLogic(card) {
+        const age = parseInt(card.querySelector('.age-trigger').value);
+        const gender = card.querySelector('.gender-trigger').value;
+        const selectionBox = card.querySelector('.game-selection');
+        const groups = card.querySelectorAll('.game-group');
+
+        groups.forEach(g => g.classList.remove('active'));
+        selectionBox.style.display = 'none';
+
+        if (!age) return;
+
+        selectionBox.style.display = 'block';
+
+        if (age < 17) {
+            card.querySelector('.kids-games').classList.add('active');
+        } else {
+            if (gender === 'Male') {
+                card.querySelector('.gents-games').classList.add('active');
+            } else if (gender === 'Female') {
+                card.querySelector('.ladies-games').classList.add('active');
+            } else {
+                selectionBox.style.display = 'none';
+            }
+        }
+    }
+
+    function removeParticipant(id) {
+        const el = document.getElementById(`p-card-${id}`);
+        if (el) {
+            el.remove();
+            pCount--;
+            updateAddButton();
+        }
+    }
+
+    function updateAddButton() {
+        const lockMsg = document.getElementById('max-limit-msg');
+        if (pCount >= 4) {
+            addBtn.style.display = 'none';
+            lockMsg.style.display = 'block';
+        } else {
+            addBtn.style.display = 'block';
+            lockMsg.style.display = 'none';
+        }
+    }
+
+    const reviewSection = document.getElementById('review-section');
+    const successScreen = document.getElementById('success-screen');
+    const formElement = document.getElementById('sportsForm');
+    const stepperSteps = document.querySelectorAll('.step');
+
+    formElement.onsubmit = (e) => {
+        e.preventDefault();
+        generateReviewSummary();
+        formElement.style.display = 'none';
+        reviewSection.style.display = 'block';
+        window.scrollTo(0, 0);
+
+        stepperSteps[0].classList.remove('active');
+        stepperSteps[1].classList.add('active');
+    };
+
+    document.getElementById('btn-back').onclick = () => {
+        reviewSection.style.display = 'none';
+        formElement.style.display = 'block';
+        
+        stepperSteps[1].classList.remove('active');
+        stepperSteps[0].classList.add('active');
+        window.scrollTo(0, 0);
+    };
+
+    document.getElementById('btn-final-submit').onclick = () => {
+        const btnFinal = document.getElementById('btn-final-submit');
+        btnFinal.disabled = true;
+        btnFinal.textContent = "Submitting...";
+
+        const scriptURL = 'https://script.google.com/macros/s/AKfycbyepgf-CA1yQ7usgLDH0k2wZI0lbVtbzDKX-_IQj7_uGDfcF1gZjM8d3aoXJEEOTszWEA/exec';
+        const formData = new FormData(formElement);
+
+        const pCards = document.querySelectorAll('.participant-card');
+        pCards.forEach((card, index) => {
+            const pIndex = index + 1;
+            const checkedGames = Array.from(card.querySelectorAll(`input[name="games_${pIndex}"]:checked`))
+                .map(cb => cb.value);
+            
+            if (checkedGames.length > 0) {
+                formData.set(`games_${pIndex}`, checkedGames.join(', '));
+            } else {
+                formData.set(`games_${pIndex}`, 'None');
+            }
+        });
+
+        fetch(scriptURL, { method: 'POST', body: formData })
+            .then(response => {
+                document.getElementById('registration-form-container').style.display = 'none';
+                successScreen.style.display = 'block';
+                
+                stepperSteps[1].classList.remove('active');
+                stepperSteps[2].classList.add('active');
+                window.scrollTo(0, 0);
+            })
+            .catch(error => {
+                console.error('Error!', error.message);
+                alert('Submission failed. Please check your internet connection and try again.');
+                btnFinal.disabled = false;
+                btnFinal.textContent = "Confirm & Submit ✅";
+            });
+    };
+
+    function generateReviewSummary() {
+        const familyInputs = document.querySelectorAll('.form-grid-family input');
+        const upiInput = document.querySelector('.payment-card input[type="text"]').value;
+
+        let html = `
+            <div class="review-header">Family Details</div>
+            <div class="review-row"><span class="review-label">Head Name</span><span class="review-value">${familyInputs[0].value}</span></div>
+            <div class="review-row"><span class="review-label">Mobile</span><span class="review-value">${familyInputs[1].value}</span></div>
+            <div class="review-row"><span class="review-label">Flat / House</span><span class="review-value">${familyInputs[2].value}</span></div>
+        `;
+
+        const pCards = document.querySelectorAll('.participant-card');
+        pCards.forEach((card, index) => {
+            const name = card.querySelector('input[type="text"]').value;
+            const age = card.querySelector('.age-trigger').value;
+            const gender = card.querySelector('.gender-trigger').value;
+            
+            const checkedGames = Array.from(card.querySelectorAll('.checkbox-item input:checked'))
+                .map(cb => cb.parentElement.textContent.trim())
+                .join(', ');
+
+            html += `
+                <div class="review-header">Participant ${index + 1}</div>
+                <div class="review-row"><span class="review-label">Name</span><span class="review-value">${name}</span></div>
+                <div class="review-row"><span class="review-label">Age & Gender</span><span class="review-value">${age} years | ${gender}</span></div>
+                <div class="review-row"><span class="review-label">Games Selected</span><span class="review-value">${checkedGames || 'None'}</span></div>
+            `;
+        });
+
+        html += `
+            <div class="review-header">Payment Info</div>
+            <div class="review-row"><span class="review-label">UPI ID</span><span class="review-value">${upiInput}</span></div>
+        `;
+
+        document.getElementById('review-content').innerHTML = html;
+    }
+
+    createParticipant();
+    addBtn.addEventListener('click', createParticipant);
+</script>
+
+</body>
+</html>
